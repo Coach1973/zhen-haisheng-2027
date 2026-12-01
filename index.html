@@ -183,19 +183,22 @@ img{max-width:100%;display:block;}
 .dna-grid .blk ul li::before{top:15px;width:9px;height:9px;}
 
 
-/* ---------- BNI base template (reusable on every slide) ---------- */
-.slide{padding-top:62px;padding-bottom:64px;background-color:#FFFCF7;background-image:repeating-linear-gradient(45deg, rgba(200,16,46,.030) 0 2px, transparent 2px 26px),linear-gradient(160deg,#FFFCF7 0%,#FFF6E9 100%);}
-.slide::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;z-index:6;pointer-events:none;background:repeating-linear-gradient(-45deg, var(--red) 0 30px, #CFC8C1 30px 60px);}
-.slide::after{content:"BNI\00AE";position:absolute;right:24px;bottom:27px;z-index:6;pointer-events:none;font-weight:900;font-size:1.85rem;line-height:1;color:var(--red);letter-spacing:.01em;}
-.slide.cover::after{display:none;}
-.slide.plain::before{opacity:.45;}
-.slide.plain::after{opacity:.4;}
-.slide.plain .bni-tl{opacity:.55;}
-.bni-tl{position:absolute;top:17px;left:24px;z-index:6;pointer-events:none;font-weight:900;font-size:1.02rem;color:var(--red);letter-spacing:.05em;line-height:1;}
-.bni-tl sup{font-size:.58em;}
-.bni-tl em{font-style:normal;color:#96826F;font-size:.8rem;letter-spacing:.26em;margin-left:4px;}
-.slide .pageno{left:24px;right:auto;bottom:25px;}
-.slide.cover .pageno{left:auto;right:20px;bottom:14px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);}
+/* ---------- BNI AMPLIFY template (faithful to the official blank) ----------
+   Pure white base; bottom-left "BNI AMPLIFY" wordmark (BNI #CF152D, AMPLIFY #65666A);
+   bottom-right red #E11838 arc with a #CED1D8 gray band hugging its outer edge.
+   Arc curves follow the measured template coordinates (percent of slide size),
+   drawn as an SVG background so it always stays under the content. */
+.slide,.slide.divider{background-color:#FFFFFF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M1000 805C980 838 966 859 951 880C937 899 926 909 913 920C889 941 849 976 829 991C821 997 815 999 814 1000L1000 1000Z' fill='%23CED1D8'/%3E%3Cpath d='M1000 816C990 833 975 858 957 880C939 902 922 929 902 954C887 973 869 990 860 1000L1000 1000Z' fill='%23E11838'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:100% 100%;padding-bottom:92px;}
+.slide.divider .deco,.slide.divider .deco2{display:none;}
+.slide::before,.slide::after{content:none;}
+.slide.cover::after{content:"";position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M1000 805C980 838 966 859 951 880C937 899 926 909 913 920C889 941 849 976 829 991C821 997 815 999 814 1000L1000 1000Z' fill='%23CED1D8'/%3E%3Cpath d='M1000 816C990 833 975 858 957 880C939 902 922 929 902 954C887 973 869 990 860 1000L1000 1000Z' fill='%23E11838'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:100% 100%;}
+.slide.cover .cover-in{z-index:2;}
+.bni-brand{position:absolute;left:1.5%;bottom:2.2%;z-index:6;pointer-events:none;font-weight:900;line-height:1;font-size:clamp(19px,3.4vw,42px);letter-spacing:.005em;white-space:nowrap;}
+.bni-brand .bni-r{color:#CF152D;}
+.bni-brand .bni-r sup{font-size:.34em;font-weight:700;vertical-align:super;margin-left:1px;}
+.bni-brand .bni-a{color:#65666A;margin-left:.28em;}
+.slide .pageno{top:16px;right:22px;bottom:auto;left:auto;}
+.slide.cover .pageno{top:16px;right:22px;bottom:auto;left:auto;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);}
 
 /* centered slides */
 .slide.centered{align-items:center;text-align:center;}
@@ -898,11 +901,9 @@ img{max-width:100%;display:block;}
   var grid = document.getElementById('grid');
   src.forEach(function(s, i){
     var pn = s.querySelector('.pageno'); if(pn) pn.textContent = i + 1;
-    if(!s.classList.contains('cover')){
-      var tl = document.createElement('span'); tl.className = 'bni-tl';
-      tl.innerHTML = 'BNI<sup>\u00AE</sup> <em>AMPLIFY</em>';
-      s.insertBefore(tl, s.firstChild);
-    }
+    var brand = document.createElement('span'); brand.className = 'bni-brand';
+    brand.innerHTML = '<span class="bni-r">BNI<sup>\u00AE</sup></span><span class="bni-a">AMPLIFY</span>';
+    s.appendChild(brand);
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'card';
     b.innerHTML = '<span class="no">' + (i+1) + '</span><span class="ch"></span><h3></h3><p>點一下放大播放</p>';
